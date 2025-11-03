@@ -1,0 +1,2805 @@
+/* 全局移除列表圆点 */
+* {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+*::before, *::after {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+/* 标签管理模态框样式 */
+.tag-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.tag-modal-content {
+  background: white;
+  width: 90%;
+  max-width: 800px;
+  max-height: 85vh;
+  border-radius: 12px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tag-manager-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.tag-manager-content {
+  background: white;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  border-radius: 12px;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tag-manager-header {
+  padding: 25px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tag-manager-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.tag-manager-header .close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.tag-manager-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.tag-modal-title {
+  font-weight: 500;
+}
+
+.tag-close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.tag-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.tag-manager-body {
+  padding: 25px 30px;
+  min-height: 400px;
+}
+
+.current-tags, .suggested-tags {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+}
+
+.current-tags h4, .suggested-tags h4 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.tag-manager-footer {
+  padding: 20px 30px;
+  background: #f8f9fa;
+  border-radius: 0 0 12px 12px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e9ecef;
+}
+
+.current-tags-section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: #212529;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tag-item {
+  background: #e0cffc;
+  color: #7209b7;
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tag-item-remove {
+  margin-left: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+.available-tags-section {
+  margin-bottom: 25px;
+}
+
+.add-tag-form {
+  display: flex;
+}
+
+.new-tag-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid #dee2e6;
+  border-radius: 6px 0 0 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.new-tag-input:focus {
+  border-color: #4361ee;
+}
+
+.add-tag-button {
+  padding: 10px 20px;
+  background: #7209b7;
+  color: white;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tag-modal-footer {
+  padding: 15px 20px;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.done-btn {
+  padding: 8px 20px;
+  background: #4361ee;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* 登出按钮样式 */
+.logout-btn {
+  background: none;
+  border: none;
+  color: #6c757d;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: 10px;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  color: #dc3545;
+}
+
+/* 添加标签按钮样式 */
+.add-tag-btn {
+  background: #7209b7;
+  color: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.add-tag-btn:hover {
+  background: #5a189a;
+}
+
+/* 智能标签管理器模态框样式 */
+.smart-tag-manager-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.smart-tag-manager-content {
+  background: white;
+  width: 85%;
+  max-width: 700px;
+  max-height: 85vh;
+  border-radius: 10px;
+  overflow-y: auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.smart-tag-modal {
+  max-width: 900px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  padding: 0 !important;
+}
+
+.smart-tag-modal .smart-tag-manager {
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  min-height: 500px;
+}
+
+.smart-tag-modal .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* 智能标签管理器内容区域样式 */
+.smart-tag-manager-header {
+  padding: 18px 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 12px;
+}
+
+.smart-tag-manager-header .header-left {
+  flex: 0 0 auto;
+}
+
+.smart-tag-manager-header .header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.smart-tag-manager-header .header-right {
+  flex: 0 0 auto;
+}
+
+.smart-tag-manager-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.smart-tag-manager-header .close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.smart-tag-manager-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.status-indicators {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.connection-status, .sync-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.current-tags, .smart-suggestions, .tag-categories, .custom-tags {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.current-tags h4, .smart-suggestions h4, .tag-categories h4, .custom-tags h4 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tag-item {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.tag-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* 不同类型标签的视觉区分 */
+.tag-category {
+  margin-bottom: 18px;
+  padding: 12px;
+  background: white;
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+}
+
+.tag-category h5 {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.suggestions-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* 频道标签样式 */
+.channel-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border-left: 4px solid #4f46e5;
+}
+
+/* 关系标签样式 */
+.relation-tag {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border-left: 4px solid #047857;
+}
+
+/* 事件标签样式 */
+.event-tag {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border-left: 4px solid #b45309;
+}
+
+/* 智能标签通用样式 */
+.smart-tag {
+  position: relative;
+  overflow: hidden;
+}
+
+.smart-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.smart-tag:hover::before {
+  transform: translateX(100%);
+}
+
+.tag-remove {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.tag-remove:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+
+
+.add-tag-form {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  border: none;
+}
+
+.new-tag-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.new-tag-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.add-tag-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.add-tag-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.smart-tag-manager-footer {
+  padding: 15px 25px;
+  background: #f8f9fa;
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e9ecef;
+}
+
+.done-btn {
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.done-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* 错误通知样式 */
+.error-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  max-width: 400px;
+}
+
+.error-notification.success {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+.error-notification.error {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.error-notification.warning {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+}
+
+.error-notification.info {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
+
+.notification-message {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.notification-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.notification-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* 通用关闭按钮样式 */
+.close-btn {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: none !important;
+  color: white !important;
+  font-size: 24px !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+  z-index: 999 !important;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: scale(1.1) !important;
+}
+
+.smart-tag-modal .section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c2c30;
+  margin: 0;
+}
+
+.smart-tag-modal .close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #666;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.smart-tag-modal .close-btn:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.smart-tag-modal .tags-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.smart-tag-modal .tag-pill {
+  background: #f0f4ff;
+  color: #4361ee;
+  border: 1px solid #d0d9ff;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.smart-tag-modal .tag-pill:hover {
+  background: #4361ee;
+  color: white;
+}
+
+.smart-tag-modal .tag-pill.ai-generated {
+  background: #e8f5e8;
+  color: #2d7d2d;
+  border-color: #b8e6b8;
+}
+
+.smart-tag-modal .tag-pill.ai-generated:hover {
+  background: #2d7d2d;
+  color: white;
+}
+
+.smart-tag-modal .loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  color: #666;
+  font-size: 13px;
+}
+
+/* 重新分析按钮样式 */
+.refresh-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(102, 126, 234, 0.3);
+  margin-top: 10px;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(102, 126, 234, 0.4);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 添加标签表单样式 */
+.add-tag-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.new-tag-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.new-tag-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+/* 加载状态样式 */
+.loading {
+  padding: 12px;
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* 聊天消息头像样式 */
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+  flex-shrink: 0;
+  background: #667eea;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 图片头像特殊样式 */
+.message-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-message {
+  padding: 8px 12px;
+  margin: 4px 0;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.message-header strong {
+  font-size: 14px;
+  color: #333;
+  margin-right: 8px;
+}
+
+.message-time {
+  font-size: 12px;
+  color: #999;
+  margin-left: 8px;
+}
+
+.message-content {
+  margin-left: 42px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #444;
+}
+
+.message-tags {
+  margin: 6px 0 6px 42px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.message-tags .tag {
+  background: #f0f2f5;
+  color: #555;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.message-attachments {
+  margin-left: 42px;
+  margin-top: 6px;
+}
+
+.message-attachments img {
+  max-width: 200px;
+  border-radius: 8px;
+}
+
+/* Stream Chat 默认头像样式 */
+.str-chat__avatar {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.str-chat__avatar img {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+}
+
+/* 侧边栏图标区域保持蓝色背景 */
+.channel-list__sidebar {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    var(--primary-color) !important;
+  box-shadow: 1px 0px 0px rgba(0, 0, 0, 0.25) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 20px 10px !important;
+  width: 70px !important;
+  min-width: 70px !important;
+}
+
+.channel-list__sidebar__icon1,
+.channel-list__sidebar__icon2 {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 20px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+.channel-list__sidebar__icon1:hover,
+.channel-list__sidebar__icon2:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: scale(1.05) !important;
+}
+
+.icon1__inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.icon1__inner img {
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: contain !important;
+}
+
+.channel-list__list__wrapper {
+  background: #ffffff !important;
+}
+
+.channel-list__header {
+  background: #ffffff !important;
+}
+
+.channel-list__header__text {
+  color: #333333 !important;
+}
+
+.channel-search__container {
+  background: #ffffff !important;
+  border-top: 1px solid #e0e0e0 !important;
+}
+
+.team-channel-list__message {
+  color: #333333 !important;
+}
+
+.team-channel-list__header__title {
+  color: #666666 !important;
+}
+
+/* 侧边栏用户头像样式 */
+.direct-preview .str-chat__avatar {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.direct-preview .str-chat__avatar img {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* 频道预览中的头像 */
+.channel-preview__wrapper .str-chat__avatar {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* 消息列表中的用户头像 */
+.str-chat__message .str-chat__avatar {
+  width: 32px !important;
+  height: 32px !important;
+  margin-right: 8px !important;
+}
+
+/* 确保所有头像都不会过大 */
+img[src*="avatar"], 
+img[alt*="avatar"],
+.avatar,
+.user-avatar {
+  max-width: 40px;
+  max-height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ========================
+   通讯列表标签样式
+   ======================== */
+
+/* 频道标签和直接消息标签容器 */
+.channel-tags, .direct-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 4px;
+  max-width: 100%;
+}
+
+/* 通讯列表中的标签样式 */
+.channel-tags .tag, .direct-tags .tag {
+  background: #9370db !important;
+  color: white !important;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  border: 1px solid #9370db !important;
+  max-width: 50px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+/* 悬停效果 */
+.channel-tags .tag:hover, .direct-tags .tag:hover {
+  background: #8a5fd3 !important;
+  border-color: #8a5fd3 !important;
+}
+
+/* 频道预览布局优化 */
+.channel-preview {
+  padding: 8px 12px;
+  transition: background 0.2s ease;
+}
+
+.channel-preview:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.channel-preview__name {
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 2px 0;
+  font-size: 14px;
+}
+
+/* 直接消息预览布局优化 - 自适应高度 */
+.direct-preview {
+  position: relative;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 4px;
+  min-height: 60px;
+  height: auto;
+  cursor: pointer;
+  background: transparent;
+  overflow: hidden; /* 防止内容溢出 */
+  /* 确保布局一致性 */
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 100%; /* 确保容器宽度 */
+}
+
+.direct-preview:hover {
+  background-color: #f8f9fa;
+}
+
+/* 确保悬停状态下所有子元素保持相同尺寸 */
+.direct-preview:hover .user-details {
+  padding-right: 40px !important;
+}
+
+.direct-preview:hover .add-tag-btn {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  right: 12px !important; /* 保持与正常状态一致 */
+}
+
+.direct-preview:hover .avatar-container {
+  width: 40px !important;
+  height: 40px !important;
+  flex-shrink: 0 !important;
+}
+
+.direct-preview .user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.direct-preview .user-info p {
+  margin: 0;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+/* ========================
+   顶栏标签样式
+   ======================== */
+
+/* 用户信息容器（用于布局头像、名称和标签） */
+.team-channel-header__user-info {
+  display: flex;
+  flex-direction: column;
+  margin-left: 8px;
+}
+
+/* 频道信息容器 */
+.team-channel-header__channel-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶栏标签容器 */
+.header-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+  max-width: 300px;
+}
+
+/* 顶栏中的单个标签 */
+.header-tag {
+  background: #9370db !important;
+  color: white !important;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid #9370db !important;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(147, 112, 219, 0.3) !important;
+}
+
+/* 标签悬停效果 */
+.header-tag:hover {
+  background: #8a5fd3 !important;
+  border-color: #8a5fd3 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(147, 112, 219, 0.4) !important;
+}
+
+/* 更多标签指示器 */
+.header-tag-more {
+  background: rgba(128, 128, 128, 0.1);
+  color: #666;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid rgba(128, 128, 128, 0.15);
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.header-tag-more:hover {
+  background: rgba(128, 128, 128, 0.15);
+  border-color: rgba(128, 128, 128, 0.25);
+}
+
+/* 调整顶栏布局以适配标签 */
+.team-channel-header__name-multi {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.team-channel-header__name.user {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+}
+
+.team-channel-header__name {
+  margin: 0 0 2px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.2;
+}
+
+/* 响应式设计：在小屏幕上隐藏标签 */
+@media (max-width: 768px) {
+  .header-tags {
+    display: none;
+  }
+}
+
+/* ========================
+   新的聊天界面布局样式
+   ======================== */
+
+/* 左侧联系人列表样式 - 已统一到上面的定义 */
+
+.direct-preview .user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.avatar-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.status-indicator.online {
+  background-color: #28a745;
+}
+
+.status-indicator.offline {
+  background-color: #6c757d;
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  padding-right: 50px; /* 为固定按钮留出更多空间 */
+  justify-content: flex-start; /* 从顶部开始排列 */
+  height: auto;
+  box-sizing: border-box;
+  overflow: hidden; /* 防止内容溢出 */
+}
+
+.user-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  margin: 0;
+}
+
+.user-status {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.direct-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 120px;
+}
+
+.direct-tags .tag {
+  background: rgba(74, 144, 226, 0.1);
+  color: #4a90e2;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  border: 1px solid rgba(74, 144, 226, 0.2);
+  position: relative;
+  cursor: default;
+}
+
+.tag-remove {
+  margin-left: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #999;
+}
+
+.tag-remove:hover {
+  color: #ff4757;
+}
+
+/* 这个样式被下面的更具体的样式覆盖 */
+/* .add-tag-btn {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.add-tag-btn:hover {
+  background: #357abd;
+} */
+
+/* 聊天头部样式 */
+.channel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e9ecef;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+
+.channel-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.channel-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.channel-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.channel-status {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.header-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.header-tag {
+  background: rgba(74, 144, 226, 0.1);
+  color: #4a90e2;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.channel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.call-button,
+.video-call-button,
+.menu-button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.call-button:hover,
+.video-call-button:hover,
+.menu-button:hover {
+  background-color: #f8f9fa;
+}
+
+/* 频道头部右侧按钮样式 */
+.team-channel-header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-call-btn,
+.voice-call-btn,
+.menu-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #333;
+  filter: grayscale(100%);
+}
+
+.video-call-btn:hover,
+.voice-call-btn:hover,
+.menu-btn:hover {
+  background-color: #f0f0f0;
+  color: #333;
+  transform: scale(1.05);
+}
+
+/* 消息样式 - 高优先级覆盖 */
+.message {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+  padding: 0 20px !important;
+  align-items: flex-start !important;
+  position: relative !important;
+}
+
+.message.received {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+}
+
+.message.sent {
+  flex-direction: row-reverse !important;
+  justify-content: flex-end !important;
+  margin-left: auto !important;
+  margin-right: 20px !important;
+  width: auto !important;
+  display: flex !important;
+}
+
+.message-avatar {
+  flex-shrink: 0 !important;
+  width: 32px !important;
+  height: 32px !important;
+  margin-top: 4px !important;
+}
+
+.avatar-circle {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #4a90e2 !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+.message-content {
+  flex: 0 1 auto !important;
+  max-width: 60% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+.message.received .message-content {
+  align-items: flex-start !important;
+}
+
+.message.sent .message-content {
+  align-items: flex-end !important;
+  margin-left: auto !important;
+  max-width: 60% !important;
+}
+
+.message-header {
+  margin-bottom: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.message.received .message-header {
+  justify-content: flex-start !important;
+}
+
+.message.sent .message-header {
+  justify-content: flex-end !important;
+}
+
+.message-sender {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.message.received .message-sender {
+  justify-content: flex-start !important;
+}
+
+.message.sent .message-sender {
+  justify-content: flex-end !important;
+}
+
+.sender-name {
+  font-weight: 600 !important;
+  color: #333 !important;
+  font-size: 13px !important;
+  margin-right: 4px !important;
+}
+
+.sender-tags {
+  display: flex !important;
+  gap: 4px !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+}
+
+.sender-tag {
+  background: linear-gradient(135deg, rgba(147, 112, 219, 0.15), rgba(147, 112, 219, 0.1)) !important;
+  color: #9370db !important;
+  padding: 1px 6px !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(147, 112, 219, 0.2) !important;
+}
+
+.message-bubble {
+  background: #ffffff !important;
+  padding: 12px 16px !important;
+  border-radius: 18px !important;
+  margin-bottom: 4px !important;
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+  max-width: 100% !important;
+  width: fit-content !important;
+}
+
+.message.sent .message-bubble {
+  background: #007bff !important;
+  color: white !important;
+  border: 1px solid #007bff !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+}
+
+.message-text {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  word-wrap: break-word !important;
+  margin: 0 !important;
+}
+
+.message-time {
+  font-size: 11px !important;
+  color: #999 !important;
+  margin-top: 4px !important;
+}
+
+.message.received .message-time {
+  text-align: left !important;
+}
+
+.message.sent .message-time {
+  text-align: right !important;
+}
+
+/* 强制发送消息右对齐 */
+.message.sent {
+  text-align: right !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.message.sent .message-content {
+  align-self: flex-end !important;
+  text-align: right !important;
+  max-width: 60% !important;
+  overflow: hidden !important;
+}
+
+.message.sent .message-header {
+  align-self: flex-end !important;
+  text-align: right !important;
+  max-width: 100% !important;
+}
+
+.message.sent .message-sender {
+  flex-direction: row-reverse !important;
+  text-align: right !important;
+  max-width: 100% !important;
+}
+
+/* 确保消息不会超出容器 */
+.message.sent .message-bubble {
+  max-width: 100% !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .direct-preview {
+    padding: 10px 12px;
+  }
+  
+  .user-actions {
+    gap: 4px;
+  }
+  
+  .direct-tags {
+    max-width: 80px;
+  }
+  
+  .channel-header {
+    padding: 12px 16px;
+  }
+  
+  .channel-name {
+    font-size: 16px;
+  }
+  
+  .message {
+    padding: 0 12px;
+  }
+  
+  .message-content {
+    max-width: 85%;
+  }
+}
+
+/* 确保交互元素可点击 - 简化版本 */
+html, body, #root, .app__wrapper {
+  pointer-events: auto !important;
+}
+
+/* 确保Stream Chat组件可点击 */
+.str-chat, .str-chat * {
+  pointer-events: auto !important;
+}
+
+/* 特定组件修复 */
+.direct-preview,
+.channel-header,
+.add-tag-btn,
+.call-button,
+.video-call-button,
+.menu-button,
+.channel-preview__wrapper,
+.channel-preview__wrapper__selected {
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+/* 确保所有按钮和可点击元素都可以点击 */
+button, 
+[role="button"], 
+.clickable,
+.interactive {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* 根据图片调整的新样式 */
+/* 联系人列表标签样式 - 根据图片调整为紫色 */
+.contact-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.contact-tag {
+  background-color: #e6e6fa;
+  color: #4a4a4a;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+  border: 1px solid #d8d8f0;
+  margin-bottom: 1px;
+}
+
+.contact-tag .tag-remove {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  font-size: 10px;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  pointer-events: auto !important;
+  z-index: 5;
+}
+
+.contact-tag .tag-remove:hover {
+  color: #ff4757;
+  background-color: rgba(255, 71, 87, 0.1);
+  border-radius: 50%;
+}
+
+/* 聊天消息标签样式 */
+.message-sender .sender-tags {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.message-sender .sender-tag {
+  background-color: #9370db !important;
+  color: white !important;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  border: 1px solid #9370db !important;
+}
+
+/* 聊天头部标签样式 */
+.channel-header .header-tags {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.channel-header .header-tag {
+  background-color: #9370db !important;
+  color: white !important;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  border: 1px solid #9370db !important;
+}
+
+/* 调整头像尺寸 - 根据图片调整 */
+.str-chat__avatar {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.str-chat__avatar img {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+}
+
+/* 联系人列表中的头像 */
+.direct-preview .str-chat__avatar {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.direct-preview .str-chat__avatar img {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+}
+
+/* 消息气泡样式调整 */
+.message-bubble {
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 18px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.message.sent .message-bubble {
+  background-color: #007bff;
+  color: white;
+}
+
+/* 消息发送者信息样式 */
+.message-sender {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sender-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+}
+
+/* 调整联系人列表布局 - 已统一到上面的定义 */
+
+.user-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.user-status {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+/* 标签区域 */
+.contact-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 4px;
+  align-items: flex-start;
+  min-height: 20px;
+  margin-bottom: 4px;
+  max-height: none; /* 不限制高度，显示全部标签 */
+  overflow: visible; /* 允许内容显示 */
+  width: 100%; /* 使用全部可用宽度 */
+  max-width: 100%; /* 确保不超出容器 */
+  padding-right: 0; /* 不添加右边距 */
+  box-sizing: border-box; /* 确保padding包含在宽度内 */
+}
+
+.contact-tag {
+  background: #9370db !important;
+  color: white !important;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  border: 1px solid #9370db !important;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  cursor: default;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(147, 112, 219, 0.3) !important;
+  max-width: 80px; /* 限制单个标签最大宽度 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-tag .tag-remove {
+  background: none;
+  border: none;
+  color: white !important;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.contact-tag .tag-remove:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* 更多标签指示器 */
+.contact-tags-more {
+  background: rgba(147, 112, 219, 0.8) !important;
+  color: white !important;
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 500;
+  border: 1px solid rgba(147, 112, 219, 0.8) !important;
+  display: flex;
+  align-items: center;
+  cursor: default;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(147, 112, 219, 0.3) !important;
+  flex-shrink: 0;
+}
+
+/* "+"按钮容器 - 确保在最右边 */
+.add-tag-container {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+}
+
+/* 添加标签按钮样式调整 - 根据图片设计为蓝色方形 */
+.direct-preview .add-tag-btn {
+  background-color: #007bff !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 4px !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+  flex-shrink: 0;
+  position: absolute !important; /* 绝对定位 */
+  right: 12px !important; /* 增加距离，确保在容器内 */
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: auto !important;
+  z-index: 100 !important; /* 提高层级，确保在最上层 */
+  box-shadow: 0 1px 3px rgba(0, 123, 255, 0.3) !important;
+}
+
+.direct-preview .add-tag-btn:hover {
+  background-color: #0056b3 !important;
+  transform: translateY(-50%) scale(1.05) !important;
+}
+
+/* 消息输入框样式 - 根据图片重新设计 - 强制覆盖 */
+.message-input-container {
+  padding: 10px 16px !important;
+  background: #f8f9fa !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  border-top: 1px solid #e9ecef !important;
+  display: block !important;
+}
+
+.input-area {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #e9ecef !important;
+  border-radius: 24px !important;
+  padding: 6px 12px !important;
+  min-height: 42px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.input-area:focus-within {
+  border-color: #007bff !important;
+  box-shadow: 0 2px 12px rgba(0, 123, 255, 0.15) !important;
+}
+
+/* 响应式输入框优化 */
+@media (max-width: 768px) {
+  .input-area {
+    min-height: 38px !important;
+    padding: 4px 10px !important;
+  }
+  
+  .message-input-container {
+    padding: 8px 12px !important;
+  }
+  
+  .emoji-button, .send-button {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  
+  .message-input {
+    font-size: 13px !important;
+    padding: 6px 4px !important;
+  }
+}
+
+.message-input {
+  flex: 1 !important;
+  border: none !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  outline: none !important;
+  padding: 8px 6px !important;
+  color: #333 !important;
+  height: auto !important;
+  min-height: 18px !important;
+}
+
+.message-input::placeholder {
+  color: #999 !important;
+  font-size: 14px !important;
+}
+
+.emoji-button {
+  background: none !important;
+  border: none !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  padding: 6px !important;
+  border-radius: 50% !important;
+  transition: background-color 0.2s !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  color: #666 !important;
+  flex-shrink: 0 !important;
+}
+
+.send-button {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+  border: none !important;
+  color: white !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3) !important;
+  flex-shrink: 0 !important;
+}
+
+.emoji-button:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.send-button:hover {
+  background-color: #0056b3 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 3px 6px rgba(0, 123, 255, 0.4) !important;
+}
+
+.send-button:active {
+  transform: scale(0.95) !important;
+}
+
+/* 强制隐藏Stream Chat默认输入框 */
+.str-chat__message-input,
+.str-chat__message-input-inner,
+.str-chat__message-input-wrapper,
+.str-chat__message-input__wrapper,
+.str-chat__message-input-ui,
+.str-chat__input {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 确保我们的自定义输入框显示 */
+.dialog-input .message-input-container {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 覆盖任何可能的Stream Chat输入框容器 */
+.str-chat__message-input-container {
+  display: none !important;
+}
+
+/* 聊天对话框固定布局 */
+.chat-dialog {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+
+.dialog-header {
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  z-index: 10 !important;
+}
+
+.dialog-content {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+.dialog-input {
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e0e0e0 !important;
+  z-index: 10 !important;
+}
+
+/* 消息容器滚动 */
+.messages-container {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #f5f5f5 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Stream Chat 消息列表样式覆盖 */
+.str-chat__message-list {
+  padding: 0 !important;
+  background: #f5f5f5 !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  max-height: none !important;
+}
+
+.str-chat__message {
+  margin-bottom: 16px !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.str-chat__message--received {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+}
+
+.str-chat__message--sent {
+  flex-direction: row-reverse !important;
+  justify-content: flex-end !important;
+}
+
+.str-chat__message-bubble {
+  max-width: 70% !important;
+  padding: 12px 16px !important;
+  border-radius: 18px !important;
+  margin-bottom: 4px !important;
+}
+
+.str-chat__message-bubble--received {
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.str-chat__message-bubble--sent {
+  background: #007bff !important;
+  color: white !important;
+  border: 1px solid #007bff !important;
+  margin-left: auto !important;
+}
+
+/* 隐藏Stream Chat默认的消息组件 */
+.str-chat__message .str-chat__message-bubble {
+  display: none !important;
+}
+
+/* 移除红色圆点和其他异常元素 */
+.str-chat__message::before,
+.str-chat__message::after,
+.message::before,
+.message::after {
+  display: none !important;
+}
+
+/* 聊天对话框固定布局 */
+.chat-dialog {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+
+.dialog-header {
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  z-index: 10 !important;
+}
+
+.dialog-content {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+.dialog-input {
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  border-top: 1px solid #e0e0e0 !important;
+  z-index: 10 !important;
+}
+
+/* 消息容器滚动 */
+.messages-container {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #f5f5f5 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+/* 确保消息列表样式正确 */
+.str-chat__message-list {
+  background: #f5f5f5 !important;
+  padding: 0 !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+}
+
+/* 确保消息间距正确 */
+.str-chat__message {
+  margin-bottom: 12px !important;
+  padding: 0 20px !important;
+  background: transparent !important;
+}
+
+/* 完全隐藏Stream Chat的默认消息内容 */
+.str-chat__message .str-chat__message-bubble,
+.str-chat__message .str-chat__message-text,
+.str-chat__message .str-chat__message-avatar,
+.str-chat__message .str-chat__message-timestamp,
+.str-chat__message .str-chat__avatar,
+.str-chat__message .str-chat__avatar__image {
+  display: none !important;
+}
+
+/* 确保我们的自定义头像显示 */
+.message-avatar {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.avatar-circle {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 确保我们的自定义消息组件显示 */
+.message {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 移除消息列表中的黑圆点 */
+.str-chat__message-list,
+.str-chat__message-list *,
+.message,
+.message *,
+.str-chat__message,
+.str-chat__message * {
+  list-style: none !important;
+  list-style-type: none !important;
+  list-style-position: outside !important;
+  list-style-image: none !important;
+}
+
+/* 移除所有可能的伪元素圆点 */
+.str-chat__message-list::before,
+.str-chat__message-list::after,
+.str-chat__message::before,
+.str-chat__message::after,
+.message::before,
+.message::after,
+.str-chat__message-list *::before,
+.str-chat__message-list *::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 确保ul和li元素没有圆点 */
+ul, li {
+  list-style: none !important;
+  list-style-type: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+ul::before, li::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 强制移除所有消息区域的圆点和标记 */
+.str-chat__message-list,
+.str-chat__message-list-scroll,
+.str-chat__virtualized-message-list,
+.str-chat__virtual-message-list,
+.messages-container,
+.messages-container *,
+.dialog-content,
+.dialog-content * {
+  list-style: none !important;
+  list-style-type: none !important;
+  list-style-position: outside !important;
+  list-style-image: none !important;
+}
+
+/* 移除任何可能的伪元素标记 */
+.str-chat__message-list *::before,
+.str-chat__message-list *::after,
+.messages-container *::before,
+.messages-container *::after,
+.dialog-content *::before,
+.dialog-content *::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 特别针对消息容器 */
+.str-chat__message-wrapper,
+.str-chat__message-wrapper *,
+.str-chat__message-simple,
+.str-chat__message-simple * {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.str-chat__message-wrapper::before,
+.str-chat__message-wrapper::after,
+.str-chat__message-simple::before,
+.str-chat__message-simple::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 移除聊天头部在线状态圆点 */
+.team-channel-header__status::before,
+.channel-status::before,
+.channel-header .channel-status::before,
+.str-chat__channel-header .status::before,
+.str-chat__channel-status::before,
+.online-status::before,
+.user-status::before {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* 移除所有状态指示器圆点 */
+.status-indicator,
+.status-indicator::before,
+.status-indicator::after,
+.online-indicator,
+.online-indicator::before,
+.online-indicator::after {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: none !important;
+}
+
+/* 聊天容器固定布局 */
+.channel__container {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Stream Chat 容器样式 */
+.str-chat {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+.str-chat__main-panel {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.str-chat__main-panel__inner {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Stream Chat Channel 容器 */
+.str-chat__channel {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Stream Chat Window 容器 */
+.str-chat__window {
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Stream Chat MessageList 容器 */
+.str-chat__message-list-scroll {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: none !important;
+}
+
+/* 强制Stream Chat消息列表滚动 */
+.str-chat__virtualized-message-list {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.str-chat__virtual-message-list {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+/* 强制覆盖所有可能的Stream Chat容器 */
+.str-chat__message-list-wrapper {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+/* ✅ 保持高度链，但允许页面滚动（或至少不封锁局部滚动） */
+html, body, #root { height: 100%; }
+body { overflow: auto !important; }  /* 关键 */
+#root { overflow: visible !important; }  /* 防止再被隐藏 */
+
+
+/* ✅ 可以保留隐藏，但不要用 !important 抢赢所有层级；
+   关键是别和 body 的 auto 冲突 */
+.App {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;   /* 或者直接去掉这一行也行 */
+  display: flex;
+}
+.app__wrapper {
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;   /* 保留可以；不影响子层滚动 */
+  display: flex;
+}
+
+/* === 大号、显眼的“创建群组”按钮（Group Chats 右侧那个加号）=== */
+
+/* 让 svg 更大，并有圆角背景与内边距 */
+.team-channel-list__header svg {
+  width: 28px !important;     /* 覆盖 svg 的 width="14" */
+  height: 28px !important;    /* 覆盖 svg 的 height="14" */
+  background: #3b82f6;        /* Tailwind 的 blue-500 */
+  border-radius: 8px;
+  padding: 6px;               /* 让图标四周留白 */
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+/* 把内部 path 的填充色改为白色（覆盖 fill="white" 也加上稳妥）*/
+.team-channel-list__header svg path {
+  fill: #fff !important;      /* 一定要 !important 才能压过元素属性 */
+}
+
+/* 悬停效果 */
+.team-channel-list__header svg:hover {
+  background: #2563eb;        /* blue-600 */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+}
+
+/* 按下/聚焦效果（可选） */
+.team-channel-list__header svg:active,
+.team-channel-list__header svg:focus-visible {
+  outline: 2px solid #a5b4fc; /* 淡紫色聚焦环 */
+  outline-offset: 2px;
+  transform: translateY(0);
+}
+/* ============ Invite列：大号、醒目、可交互 ============ */
+.invite-toggle {
+  --size: 28px;                 /* 想更大就改这里，例如 32px/36px */
+  width: var(--size);
+  height: var(--size);
+  min-width: var(--size);
+  min-height: var(--size);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid #cbd5e1;    /* 默认边框 */
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+  cursor: pointer;
+}
+
+/* 未选中（空心） */
+.invite-toggle--off {
+  background: #f8fafc;           /* 淡底色，比较显眼 */
+  border-style: dashed;          /* 虚线边框：更提示“可选择” */
+}
+
+/* 选中（高亮） */
+.invite-toggle--on {
+  border-color: #2563eb;         /* 高亮边框 */
+  background: #2563eb1a;         /* 微蓝底 */
+}
+
+/* 图标尺寸/颜色统一 */
+.invite-toggle svg {
+  width: calc(var(--size) - 12px);  /* 比容器小一圈 */
+  height: calc(var(--size) - 12px);
+  fill: #2563eb;                     /* 图标主色 */
+}
+
+/* 悬停/键盘聚焦：更显眼 */
+.invite-toggle:hover,
+.invite-toggle:focus-visible {
+  transform: scale(1.08);
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* 行布局靠右放置按钮时更整齐（如果需要） */
+.user-item__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;    /* 左名 右按钮 */
+  gap: 12px;
+}
+
+/* 头部“Invite”列居中对齐（可选） */
+.user-list__header p:last-child {
+  width: 90px;            /* 根据页面宽度微调 */
+  text-align: center;
+  color: #64748b;
+  letter-spacing: .2px;
+}
+
+.user-item__wrapper--clickable {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;          /* 和原布局一致 */
+  cursor: pointer;
+}
+.user-item__wrapper--clickable:focus {
+  outline: 2px solid #4c9aff;
+  outline-offset: 2px;
+}
+
+
+
+
+
+
+
+/* 允许页面整体变高并产生滚动条 */
+html, body, #root { height: 100%; }
+body { overflow: auto !important; }
+
+/* 不要把应用高度锁死为 100vh；允许超出产生滚动 */
+.App {
+  min-height: 100vh;     /* 用 min-height 代替 height */
+  height: auto;
+  overflow: auto;        /* 原来是 hidden */
+}
+
+/* 这一层你现在是 100vh + overflow:hidden!important —— 放开它 */
+.channel__container {
+  height: auto !important;
+  max-height: none !important;
+  overflow: auto !important;
+}
+
+/* 外层遮罩：允许垂直滚动 & 顶部对齐，比居中更适合长内容 */
+.create-channel-modal {           /* 替换成你的弹层容器类名 */
+  overflow-y: auto;
+  align-items: flex-start;        /* 避免高度过高时被居中挤压 */
+  padding: 24px;                  /* 留点内边距以便滚动时不贴边 */
+}
+
+/* 内层内容盒子：不再限制 max-height，宽度自适应 */
+.create-channel-content {         /* 替换成你的内容容器类名 */
+  width: min(1000px, 92vw);
+  max-height: none;
+  margin: 24px auto;
+}
+
+/* 用户列表区域：限定一个视口内高度并独立滚动 */
+.create-channel-user-list {       /* 替换成你列表的容器类名 */
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+
+
+/* 这些本来就是你竖向的 flex 容器/子项 */
+.str-chat__main-panel,
+.str-chat__main-panel__inner,
+.str-chat__channel,
+.str-chat__window,
+.dialog-content,
+.messages-container {
+  min-height: 0 !important;   /* 关键，允许子级真正收缩并出现滚动 */
+}
+
+/* 左侧白色联系人面板容器：列布局 + 允许子级滚动 */
+.channel-list__list__wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  gap: 12px;
+}
+
+/* 两个列表（TeamChannelList 组件）各自成为滚动区 */
+.channel-list__list__wrapper .team-channel-list {
+  flex: 1 1 0 !important;   /* 两块各占一半高度 */
+  min-height: 0 !important; /* ★ 没有它就滚不起来 */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border-radius: 8px;
+}
+
+/*（可选）让每块列表的标题吸顶，滚动时更好用 */
+.team-channel-list .team-channel-list__header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+/* 左侧白色大面板：列布局 + 允许子级滚动 */
+.channel-list__list__wrapper{
+  display:flex !important;
+  flex-direction:column !important;
+  height:100% !important;
+  min-height:0 !important;   /* ★ 没它很多浏览器滚不起来 */
+  gap:12px;
+}
+
+/* 每一块列表根：列布局，内部才有空间滚动 */
+.team-channel-list{
+  display:flex;
+  flex-direction:column;
+  min-height:0;              /* ★ 关键 */
+  background:#fff;
+  border-radius:8px;
+  overflow:hidden;           /* 可选：让滚动条只出现在 body 里 */
+}
+
+/* 标题吸顶（可选） */
+.team-channel-list__header{
+  position:sticky;
+  top:0;
+  background:#fff;
+  z-index:1;
+}
+
+/* 真正的滚动区 */
+.team-channel-list__scroll{
+  flex:1 1 auto;             /* ★ 占满剩余空间 */
+  min-height:0;              /* ★ 关键 */
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+}
+
+/* 两块列表平分高度（都能独立滚） */
+.team-channel-list--team,
+.team-channel-list--messaging{
+  flex:1 1 0 !important;
+  min-height:0 !important;
+}
+
+/* 如果想“上面自适应、下面填满滚动”，换成这组：
+.team-channel-list--team{ flex:0 0 auto !important; max-height:45vh; }
+.team-channel-list--messaging{ flex:1 1 0 !important; min-height:0 !important; }
+*/
+
+
+/* 群组列表每一行容器 */
+.channel-preview__wrapper {          /* 你的群组行容器类名，保持不变 */
+  position: relative;
+}
+
+/* 群组行里的 + 号按钮 */
+.channel-preview__wrapper .add-tag-btn {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 1000 !important;
+  pointer-events: auto !important;
+}
+
+
+
+
+
+/* 群组行容器设为定位上下文 */
+.channel-preview__wrapper { position: relative; }
+
+/* 右侧 + 号固定到行右侧，并确保可点 */
+.channel-preview__wrapper .add-tag-btn {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 1000 !important;
+  pointer-events: auto !important;
+}
+
