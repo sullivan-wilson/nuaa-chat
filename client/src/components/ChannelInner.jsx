@@ -9,7 +9,8 @@ import {
   useChatContext,
   MessageInput as StreamMessageInput, // 别名导入，避免冲突
 } from 'stream-chat-react';
-
+// 如果有环境变量就用环境变量，否则用本地 5000
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 import { useTags } from '../context/TagContext';
 import { useAuth } from '../context/AuthContext';
 import SmartTagManager from './SmartTagManager';
@@ -54,7 +55,7 @@ const ChannelInner = ({ setIsEditing }) => {
     const loadTags = async () => {
       if (currentUserId && targetId) {
         try {
-          const response = await fetch(`http://localhost:5000/api/tags/${currentUserId}`);
+          const response = await fetch(`${API_URL}/api/tags/${currentUserId}`);
           if (response.ok) {
             const data = await response.json();
             updateTagsFromServer(data.tags || []);
@@ -113,7 +114,7 @@ const ChannelInner = ({ setIsEditing }) => {
     // if (contextData.channelType === 'messaging') return false;
     
     // 规则2：消息太短不检查
-    if (contextData.text.length < 5) return false;
+    if (contextData.text.length < 1) return false;
     
     // 规则3：闲聊标签不检查
     const casualTags = ['随意', '闲聊', '日常', '灌水'];
@@ -153,7 +154,7 @@ const ChannelInner = ({ setIsEditing }) => {
       }
       
       // 第三级：调用后端API进行深度检查
-      const response = await fetch('http://localhost:5000/api/ai/check-risk', {
+      const response = await fetch(`${API_URL}/api/ai/check-risk`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(contextData)
@@ -255,7 +256,7 @@ const ChannelInner = ({ setIsEditing }) => {
     if (newTag.trim() && !userTags.some((tag) => tag.tag === newTag.trim())) {
       try {
         addTag(currentUserId, targetId, newTag.trim());
-        const resp = await fetch(`http://localhost:5000/api/tags/`, {
+        const resp = await fetch(`${API_URL}/api/tags/`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ userId: currentUserId, targetId, tag: newTag.trim() }),
@@ -270,7 +271,7 @@ const ChannelInner = ({ setIsEditing }) => {
     if (!userTags.some((tag) => tag.tag === tagContent)) {
       try {
         addTag(currentUserId, targetId, tagContent);
-        const resp = await fetch(`http://localhost:5000/api/tags/`, {
+        const resp = await fetch(`${API_URL}/api/tags/`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ userId: currentUserId, targetId, tag: tagContent }),
@@ -284,7 +285,7 @@ const ChannelInner = ({ setIsEditing }) => {
     try {
       removeTagByContent(currentUserId, targetId, tagToRemove);
       const resp = await fetch(
-        `http://localhost:5000/api/tags/${currentUserId}/${targetId}/${encodeURIComponent(tagToRemove)}`,
+        `${API_URL}/api/tags/${currentUserId}/${targetId}/${encodeURIComponent(tagToRemove)}`,
         { method: 'DELETE', headers: { 'Content-Type': 'application/json' } }
       );
       if (!resp.ok) console.error('Failed to delete tag from server');
