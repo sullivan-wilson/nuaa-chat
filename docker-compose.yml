@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # 🟢 后端服务
+  server:
+    build: ./server        # 去 server 目录找 Dockerfile
+    ports:
+      - "5000:5000"        # 把容器的5000映射到电脑的5000
+    volumes:
+      - ./server:/app      # (可选) 代码热更新映射
+      - /app/node_modules  # 避免覆盖容器内的依赖
+    env_file:
+      - ./server/.env      # ⚠️ 关键：让 Docker 读取你的环境变量
+
+  # 🔵 前端服务
+  client:
+    build: ./client        # 去 client 目录找 Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    stdin_open: true       # ⚠️ 必须加：防止 React 启动后立即退出
+    tty: true              # ⚠️ 必须加
+    depends_on:
+      - server             # 告诉 Docker，先启动后端，再启动前端

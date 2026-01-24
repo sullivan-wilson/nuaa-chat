@@ -4,7 +4,7 @@ import { StreamChat } from 'stream-chat';
 import { Chat } from 'stream-chat-react';
 import { AuthProvider } from './context/AuthContext';
 import { TagProvider } from './context/TagContext';
-
+import 'stream-chat-react/dist/css/index.css';
 import App from './App';
 import './index.css';
 import './custom-stream-styles.css';

@@ -6,8 +6,8 @@ const ListContainer = ({ children, showInvite }) => {
   return (
     <div className="user-list__container">
       <div className="user-list__header">
-        <p>User</p>
-        {showInvite ? <p>Invite</p> : <div style={{ width: 90 }} />}
+        <p>用户</p>
+        {showInvite ? <p>邀请</p> : <div style={{ width: 90 }} />}
       </div>
       {children}
     </div>
@@ -122,7 +122,7 @@ const UserList = ({ mode = 'team', selectedUsers = [], setSelectedUsers, onDirec
   if (error) {
     return (
       <ListContainer showInvite={mode === 'team'}>
-        <div className="user-list__message">Error loading, please refresh and try again.</div>
+        <div className="user-list__message">加载错误，请刷新并重试。</div>
       </ListContainer>
     );
   }
@@ -130,7 +130,7 @@ const UserList = ({ mode = 'team', selectedUsers = [], setSelectedUsers, onDirec
   if (listEmpty) {
     return (
       <ListContainer showInvite={mode === 'team'}>
-        <div className="user-list__message">No users found.</div>
+        <div className="user-list__message">未找到用户。</div>
       </ListContainer>
     );
   }
@@ -138,7 +138,7 @@ const UserList = ({ mode = 'team', selectedUsers = [], setSelectedUsers, onDirec
   return (
     <ListContainer showInvite={mode === 'team'}>
       {loading ? (
-        <div className="user-list__message">Loading users...</div>
+        <div className="user-list__message">加载用户中...</div>
       ) : (
         users.map((u) => (
           <UserItem

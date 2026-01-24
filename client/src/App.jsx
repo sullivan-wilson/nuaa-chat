@@ -4,11 +4,14 @@ import { Chat } from 'stream-chat-react';
 import axios from 'axios';
 import Cookies from 'universal-cookie';
 
+
 import { ChannelListContainer, ChannelContainer, Auth } from './components';
 import './custom-stream-styles.css';
 import './App.css';
 
 const cookies = new Cookies();
+
+
 
 const apiKey = process.env.REACT_APP_STREAM_API_KEY;
 const client = StreamChat.getInstance(apiKey);

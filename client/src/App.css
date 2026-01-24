@@ -1948,7 +1948,211 @@
   fill: #fff !important;
   stroke: #fff !important;
 }
+/* =============================================
+   🔥 布局修复补丁 (Layout Repair Kit)
+   用于支撑 ChannelInner.jsx 的 Flex 布局
+   ============================================= */
 
+/* 1. 聊天窗口主容器：强制占满全屏，使用垂直 Flex 布局 */
+.chat-dialog {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* 占满视口高度 */
+  width: 100%;
+  background-color: #fff;
+  overflow: hidden; /* 防止出现双重滚动条 */
+}
+
+/* 2. 顶部 Header 区域 */
+.dialog-header {
+  height: 60px; /* 固定高度 */
+  flex-shrink: 0; /* 不许压缩 */
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: #fff;
+  z-index: 10;
+}
+
+/* 3. 中间消息内容区域：占据剩余所有空间 */
+.dialog-content {
+  flex: 1; /* 核心：自动撑开高度 */
+  overflow: hidden; /* 内部由 Stream 组件处理滚动 */
+  position: relative;
+  background: #fdfdfd;
+}
+
+/* 强制 Stream 的消息列表容器撑满 dialog-content */
+.dialog-content .str-chat__main-panel,
+.dialog-content .str-chat__list {
+  height: 100% !important;
+}
+
+/* 4. 底部输入框区域：固定在底部 */
+.dialog-input {
+  flex-shrink: 0; /* 不许压缩 */
+  background: #fff;
+  border-top: 1px solid #eaeaea;
+  padding: 20px;
+  width: 100%;
+  position: relative;
+}
+
+/* =============================================
+   ✨ 样式美化与按钮找回
+   ============================================= */
+
+/* 修复输入框容器，让它看起来像个圆角矩形 */
+.str-chat__input-flat-wrapper {
+  background-color: #f0f2f5 !important;
+  border-radius: 24px !important;
+  border: none !important;
+  padding: 10px 15px !important;
+  display: flex;
+  align-items: center;
+}
+
+/* 强制显示发送按钮 */
+.str-chat__send-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  cursor: pointer;
+  opacity: 1 !important; /* 防止被隐藏 */
+}
+
+/* 设置发送按钮图标颜色 */
+.str-chat__send-button svg {
+  fill: #006aff !important;
+  width: 24px;
+  height: 24px;
+}
+
+/* 调整输入框文字区域 */
+.str-chat__textarea textarea {
+  background: transparent !important;
+  outline: none;
+  border: none;
+  min-height: 24px;
+}
+
+/* =============================================
+   🐛 修复弹窗错位问题
+   ============================================= */
+.risk-modal-overlay {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
   
 
 
+/* =============================================
+   🚨 风险弹窗最终修复版 (Risk Modal Final Fix)
+   ============================================= */
+
+/* 1. 全屏遮罩层 (半透明背景) */
+.risk-modal-overlay {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6) !important; /* 加深一点背景变暗效果 */
+  z-index: 99999 !important; /* 确保在最最上层 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px); /* 可选：给背景加一点磨砂玻璃效果 */
+}
+
+/* 2. 弹窗主体盒子 (必须有白色背景！) */
+.risk-modal-container, /* 兼容旧命名 */
+.risk-modal-content {
+  background-color: #ffffff !important; /* ⚪️ 核心：必须是白色 */
+  width: 400px;
+  max-width: 90%;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important; /* 加上阴影，更有立体感 */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 加上弹跳动画 */
+}
+
+/* 3. 标题栏 */
+.risk-modal-header {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.risk-modal-header h3 {
+  margin: 0;
+  color: #d32f2f; /* 红色警告标题 */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 4. 内容区域文字 */
+.risk-reason p, 
+.risk-suggestion p {
+  color: #333 !important; /* 确保文字是深黑色，不是透明的 */
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 5. 按钮美化 */
+.risk-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cancel-btn {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  color: #666;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.send-anyway-btn {
+  background: #d32f2f; /* 红色背景 */
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.apply-suggestion-btn {
+  background: #006aff; /* 蓝色背景 */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  width: 100%;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+/* 弹窗出现的动画 */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}

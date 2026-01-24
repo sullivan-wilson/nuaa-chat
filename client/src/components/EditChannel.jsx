@@ -12,9 +12,9 @@ const ChannelNameInput = ({ channelName = '', setChannelName }) => {
 
     return (
         <div className="channel-name-input__wrapper">
-            <p>Name</p>
-            <input value={channelName} onChange={handleChange} placeholder="channel-name" />
-            <p>Add Members</p>
+            <p>名称</p>
+            <input value={channelName} onChange={handleChange} placeholder="群聊名称" />
+            <p>添加成员</p>
         </div>
     )
 }
@@ -35,7 +35,7 @@ const TagInput = ({ tags, setTags }) => {
     
     return (
         <div className="tag-input__wrapper">
-            <p>Tags</p>
+            <p>标签</p>
             <div className="tags-container">
                 {tags.map(tag => (
                     <div key={tag} className="tag-item">
@@ -53,7 +53,7 @@ const TagInput = ({ tags, setTags }) => {
                     className="new-tag-input"
                 />
                 <button type="button" className="add-tag-btn" onClick={handleAddTag}>
-                    Add
+                    添加
                 </button>
             </div>
         </div>
@@ -98,14 +98,14 @@ const EditChannel = ({ setIsEditing }) => {
     return (
         <div className="edit-channel__container">
             <div className="edit-channel__header">
-                <p>Edit Channel</p>
+                <p>编辑群聊</p>
                 <CloseCreateChannel setIsEditing={setIsEditing} />
             </div>
             <ChannelNameInput channelName={channelName} setChannelName={setChannelName} />
             <TagInput tags={tags} setTags={setTags} />
             <UserList setSelectedUsers={setSelectedUsers} />
             <div className="edit-channel__button-wrapper" onClick={updateChannel}>
-                <p>Save Changes</p>
+                <p>保存更改</p>
             </div>
         </div>
     )

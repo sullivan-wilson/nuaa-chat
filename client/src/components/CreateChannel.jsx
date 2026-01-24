@@ -5,13 +5,13 @@ import { CloseCreateChannel } from '../assets';
 
 const ChannelNameInput = ({ channelName = '', setChannelName }) => (
   <div className="channel-name-input__wrapper">
-    <p>Name</p>
+    <p>群聊名称</p>
     <input
       value={channelName}
       onChange={(e) => setChannelName(e.target.value)}
-      placeholder="channel-name"
+      placeholder="群聊名称"
     />
-    <p>Add Members</p>
+    <p>添加成员</p>
   </div>
 );
 
@@ -93,7 +93,7 @@ const CreateChannel = ({ createType, setIsCreating }) => {
   return (
     <div className="create-channel__container">
       <div className="create-channel__header">
-        <p>{isTeam ? 'Create a New Channel' : 'Send a Direct Message'}</p>
+        <p>{isTeam ? '创建新群聊' : '创建私聊'}</p>
         <CloseCreateChannel setIsCreating={setIsCreating} />
       </div>
 

@@ -1,52 +1,45 @@
+// client/src/components/TeamMessage.jsx
 import React, { useEffect, useMemo, useState } from 'react';
-import { useMessageContext, useChatContext } from 'stream-chat-react';
+import { useMessageContext, useChatContext, Attachment } from 'stream-chat-react';
+import { renderText } from 'stream-chat-react';
 
 const TeamMessage = () => {
   const { message } = useMessageContext();
   const { client } = useChatContext();
 
-  // 是否自己发送
   const isOwnMessage = message?.user?.id === client?.userID;
 
-  // 仅展示：消息自带的 tags（不在这里做任何异步取数）
   const finalTags = useMemo(() => {
     const msgTags = Array.isArray(message?.tags) ? message.tags : [];
     return msgTags;
   }, [message?.tags]);
 
-  // ======= 头像回退逻辑（安全、无副作用）=======
-  // 计算候选头像（不去请求，只用消息里已有字段）
   const candidateAvatar =
     message?.user?.image ||
     message?.user?.avatarURL ||
     message?.user?.profileImage ||
     null;
 
-  // 头像状态：优先用候选；没有就先用默认
-  const [avatarSrc, setAvatarSrc] = useState(
-    candidateAvatar || '/default-avatar.png'
-  );
-
-  // 当消息对象变化时，刷新头像初始值
+  const [avatarSrc, setAvatarSrc] = useState(candidateAvatar || '/default-avatar.png');
   useEffect(() => {
     setAvatarSrc(candidateAvatar || '/default-avatar.png');
   }, [candidateAvatar, message?.user?.id]);
 
-  // 安全的 onError：只把 src 换成默认，不做 DOM 操作，不会死循环
   const handleAvatarError = (e) => {
     const fallback = '/default-avatar.png';
     if (e?.currentTarget?.src && !e.currentTarget.src.endsWith(fallback)) {
-      e.currentTarget.onerror = null; // 断开后续 onError，避免极端情况循环
+      e.currentTarget.onerror = null;
       e.currentTarget.src = fallback;
     }
   };
-  // ==========================================
 
-  // 安全的姓名首字母
   const nameFirstChar = useMemo(() => {
     const s = message?.user?.name || message?.user?.id || 'U';
     return typeof s === 'string' ? s.charAt(0) : 'U';
   }, [message?.user?.name, message?.user?.id]);
+
+  const hasAttachments =
+    Array.isArray(message?.attachments) && message.attachments.length > 0;
 
   return (
     <div
@@ -79,7 +72,10 @@ const TeamMessage = () => {
               width: '32px',
               height: '32px',
               borderRadius: '50%',
-              background: avatarSrc && avatarSrc !== '/default-avatar.png' ? 'transparent' : '#4a90e2',
+              background:
+                avatarSrc && avatarSrc !== '/default-avatar.png'
+                  ? 'transparent'
+                  : '#4a90e2',
               color: 'white',
               display: 'flex',
               alignItems: 'center',
@@ -165,10 +161,7 @@ const TeamMessage = () => {
               >
                 {message?.user?.name || message?.user?.id || 'Unknown'}
               </span>
-              <span
-                className="message-time"
-                style={{ fontSize: '11px', color: '#999' }}
-              >
+              <span className="message-time" style={{ fontSize: '11px', color: '#999' }}>
                 {new Date(message?.created_at).toLocaleTimeString([], {
                   hour: '2-digit',
                   minute: '2-digit',
@@ -191,13 +184,13 @@ const TeamMessage = () => {
                       className="sender-tag"
                       style={{
                         background:
-                          'linear-gradient(135deg, rgba(147, 112, 219, 0.15), rgba(147, 112, 219, 0.1))',
+                          'linear-gradient(135deg, rgba(147,112,219,0.15), rgba(147,112,219,0.1))',
                         color: '#9370db',
                         padding: '1px 6px',
                         borderRadius: '10px',
                         fontSize: '10px',
                         fontWeight: 500,
-                        border: '1px solid rgba(147, 112, 219, 0.2)',
+                        border: '1px solid rgba(147,112,219,0.2)',
                       }}
                     >
                       {tag}
@@ -218,22 +211,27 @@ const TeamMessage = () => {
             borderRadius: '18px',
             marginBottom: '4px',
             border: isOwnMessage ? '1px solid #007bff' : '1px solid #e0e0e0',
-            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
             maxWidth: '70%',
             marginLeft: isOwnMessage ? 'auto' : '0',
           }}
         >
-          <div
-            className="message-text"
-            style={{
-              fontSize: '14px',
-              lineHeight: 1.5,
-              wordWrap: 'break-word',
-              margin: 0,
-            }}
-          >
-            {message?.text}
-          </div>
+          {/* ✅ 文本 */}
+          {message?.text ? (
+            <div
+              className="message-text"
+              style={{ fontSize: '14px', lineHeight: 1.5, wordWrap: 'break-word', margin: 0 }}
+            >
+              <span>{message.text}</span>
+            </div>
+          ) : null}
+
+          {/* ✅ 附件（图片/文件/链接卡片等） */}
+          {hasAttachments && (
+            <div style={{ marginTop: message?.text ? 8 : 0 }}>
+              <Attachment attachments={message.attachments} />
+            </div>
+          )}
         </div>
       </div>
     </div>

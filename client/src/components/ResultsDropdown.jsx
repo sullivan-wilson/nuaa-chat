@@ -64,12 +64,12 @@ const ResultsDropdown = ({ teamChannels, directChannels, focusedId, loading, set
       <p className='channel-search__results-header'>Users</p>
       {loading && !directChannels.length && (
         <p className='channel-search__results-header'>
-          <i>Loading...</i>
+          <i>加载中...</i>
         </p>
       )}
       {!loading && !directChannels.length ? (
         <p className='channel-search__results-header'>
-          <i>No direct messages found</i>
+          <i>未找到直接消息</i>
         </p>
       ) : (
         directChannels?.map((channel, i) => (

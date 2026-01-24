@@ -68,38 +68,38 @@ const Auth = () => {
         <div className="auth__form-container">
             <div className="auth__form-container_fields">
                 <div className="auth__form-container_fields-content">
-                    <p>{isSignup ? 'Sign Up' : 'Sign In'}</p>
+                    <p>{isSignup ? '注册' : '登录'}</p>
                     {error && <div className="error">{error}</div>}
                     <form onSubmit={handleSubmit}>
                         {isSignup && (
                             <div className="auth__form-container_fields-content_input">
-                                <label htmlFor="fullName">Full Name</label>
+                                <label htmlFor="fullName">姓名</label>
                                 <input 
                                     name="fullName" 
                                     type="text"
-                                    placeholder="Full Name"
+                                    placeholder="姓名"
                                     onChange={handleChange}
                                     required
                                 />
                             </div>
                         )}
                         <div className="auth__form-container_fields-content_input">
-                            <label htmlFor="username">Username</label>
+                            <label htmlFor="username">昵称</label>
                             <input 
                                 name="username" 
                                 type="text"
-                                placeholder="Username"
+                                placeholder="昵称"
                                 onChange={handleChange}
                                 required
                             />
                         </div>
                         {isSignup && (
                             <div className="auth__form-container_fields-content_input">
-                                <label htmlFor="phoneNumber">Phone Number</label>
+                                <label htmlFor="phoneNumber">手机号码</label>
                                 <input 
                                     name="phoneNumber" 
                                     type="text"
-                                    placeholder="Phone Number"
+                                    placeholder="手机号码"
                                     onChange={handleChange}
                                     required
                                 />
@@ -107,54 +107,54 @@ const Auth = () => {
                         )}
                         {isSignup && (
                             <div className="auth__form-container_fields-content_input">
-                                <label htmlFor="avatarURL">Avatar URL</label>
+                                <label htmlFor="avatarURL">头像 URL</label>
                                 <input 
                                     name="avatarURL" 
                                     type="text"
-                                    placeholder="Avatar URL"
+                                    placeholder="头像 URL"
                                     onChange={handleChange}
                                     required
                                 />
                             </div>
                         )}
                         <div className="auth__form-container_fields-content_input">
-                            <label htmlFor="password">Password</label>
+                            <label htmlFor="password">密码</label>
                             <input 
                                 name="password" 
                                 type="password"
-                                placeholder="Password"
+                                placeholder="密码"
                                 onChange={handleChange}
                                 required
                             />
                         </div>
                         {isSignup && (
                             <div className="auth__form-container_fields-content_input">
-                                <label htmlFor="confirmPassword">Confirm Password</label>
+                                <label htmlFor="confirmPassword">确认密码</label>
                                 <input 
                                     name="confirmPassword" 
                                     type="password"
-                                    placeholder="Confirm Password"
+                                    placeholder="确认密码"
                                     onChange={handleChange}
                                     required
                                 />
                             </div>
                         )}
                         <div className="auth__form-container_fields-content_button">
-                            <button disabled={loading}>{loading ? "处理中..." : (isSignup ? "Sign Up" : "Sign In")}</button>
+                            <button disabled={loading}>{loading ? "处理中..." : (isSignup ? "注册" : "登录")}</button>
                         </div>
                     </form>
                     <div className="auth__form-container_fields-account">
                         <p>
-                            {isSignup ? "Already have an account?" : "Don't have an account?"}
+                            {isSignup ? "已有账户?" : "还没有账户?"}
                             <span onClick={switchMode}>
-                                {isSignup ? ' Sign In' : ' Sign Up'}
+                                {isSignup ? ' 登录' : ' 注册'}
                             </span>
                         </p>
                     </div>
                 </div> 
             </div>
             <div className="auth__form-container_image">
-                <img src={signinImage} alt="sign in" />
+                <img src={signinImage} alt="登录" />
             </div>
         </div>
     );

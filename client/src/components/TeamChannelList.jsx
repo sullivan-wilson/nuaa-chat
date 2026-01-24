@@ -21,7 +21,7 @@ const TeamChannelList = ({
     return (
       <div className={rootClass}>
         <p className="team-channel-list__message">
-          Connection error, please wait a moment and try again.
+          连接错误，请稍候再试。
         </p>
       </div>
     );
@@ -31,13 +31,13 @@ const TeamChannelList = ({
     return (
       <div className={rootClass}>
         <p className="team-channel-list__message loading">
-          {type === 'team' ? 'Channels' : 'Messages'} loading...
+          {type === 'team' ? '群聊' : '私信'} 加载中...
         </p>
       </div>
     );
   }
 
-  const title = type === 'team' ? 'Group Chats' : 'Direct Messages';
+  const title = type === 'team' ? '群聊' : '私信';
 
   return (
     <div className={rootClass}>
