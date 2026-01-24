@@ -1,7 +1,9 @@
 // 标签API服务
 class TagService {
   constructor() {
-    this.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+    // 确保没有尾部的斜杠，防止拼接时出现双斜杠
+    const url = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+    this.baseURL = url.replace(/\/$/, '');
   }
 
   // 通用API请求方法
@@ -72,12 +74,12 @@ class TagService {
   async getUserTags(userId) {
     try {
       console.log('正在获取用户标签:', userId);
-      const response = await this.apiRequest(`/tags/${userId}`);
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest(`/api/tags/${userId}`);
       console.log('获取到标签响应:', response);
       return response.tags || [];
     } catch (error) {
       console.error('获取用户标签失败:', error);
-      // 如果是网络错误，返回空数组
       if (error.message && (error.message.includes('NetworkError') || error.message.includes('Failed to fetch'))) {
         console.warn('网络连接失败，返回空标签数组');
         return [];
@@ -89,7 +91,8 @@ class TagService {
   // 获取特定目标的标签
   async getTagsForTarget(userId, targetId) {
     try {
-      const response = await this.apiRequest(`/tags/${userId}/${targetId}`);
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest(`/api/tags/${userId}/${targetId}`);
       return response.tags || [];
     } catch (error) {
       console.error('获取目标标签失败:', error);
@@ -100,7 +103,8 @@ class TagService {
   // 添加标签
   async addTag(userId, targetId, tagContent) {
     try {
-      const response = await this.apiRequest('/tags', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/tags', {
         method: 'POST',
         body: {
           userId: String(userId),
@@ -118,7 +122,8 @@ class TagService {
   // 删除标签（通过ID）
   async removeTagById(tagId) {
     try {
-      const response = await this.apiRequest(`/tags/id/${tagId}`, {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest(`/api/tags/id/${tagId}`, {
         method: 'DELETE'
       });
       return response.success;
@@ -131,7 +136,8 @@ class TagService {
   // 删除标签（通过用户、目标和标签内容）
   async removeTag(userId, targetId, tagContent) {
     try {
-      const response = await this.apiRequest(`/tags/${userId}/${targetId}/${encodeURIComponent(tagContent)}`, {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest(`/api/tags/${userId}/${targetId}/${encodeURIComponent(tagContent)}`, {
         method: 'DELETE'
       });
       return response.success;
@@ -144,7 +150,8 @@ class TagService {
   // 获取智能标签推荐（保持向后兼容）
   async getSmartTagSuggestions(chatHistory, userInfo) {
     try {
-      const response = await this.apiRequest('/ai/tags/recommend', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/tags/recommend', {
         method: 'POST',
         body: {
           chatHistory: chatHistory,
@@ -171,7 +178,8 @@ class TagService {
   // 获取频道标签（用于频道场景和群聊场景）
   async getChannelTags(chatHistory, userInfo, channel) {
     try {
-      const response = await this.apiRequest('/ai/tags/channel', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/tags/channel', {
         method: 'POST',
         body: {
           chatHistory: chatHistory,
@@ -191,7 +199,6 @@ class TagService {
       };
     } catch (error) {
       console.error('获取频道标签失败:', error);
-      // 根据频道类型返回不同的fallback标签
       const fallbackTags = channel?.type === 'team' 
         ? ['技术讨论', '产品反馈', '公告通知', '知识分享', '团队建设']
         : ['项目讨论', '团队协作', '工作汇报', '决策会议', '头脑风暴'];
@@ -208,7 +215,8 @@ class TagService {
   // 获取关系标签（用于单聊场景）
   async getRelationTags(chatHistory, userInfo, targetId) {
     try {
-      const response = await this.apiRequest('/ai/tags/relation', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/tags/relation', {
         method: 'POST',
         body: {
           chatHistory: chatHistory,
@@ -236,7 +244,8 @@ class TagService {
   // 获取事件标签（用于单聊和群聊场景）
   async getEventTags(chatHistory, userInfo) {
     try {
-      const response = await this.apiRequest('/ai/tags/event', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/tags/event', {
         method: 'POST',
         body: {
           chatHistory: chatHistory,
@@ -263,7 +272,8 @@ class TagService {
   // 获取标签分类
   async categorizeExistingTags(tags) {
     try {
-      const response = await this.apiRequest('/ai/tags/categorize', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/tags/categorize', {
         method: 'POST',
         body: { tags: tags.map(tag => tag.tag || tag) }
       });
@@ -284,12 +294,11 @@ class TagService {
     }
   }
 
-
-
   // 检查AI服务连接状态
   async checkDeepSeekConnection() {
     try {
-      const response = await this.apiRequest('/ai/health');
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/health');
       return {
         status: response.status === 'healthy' ? 'ok' : 'error',
         connected: response.status === 'healthy',
@@ -311,7 +320,8 @@ class TagService {
   // 获取AI服务状态
   async getAIServiceStatus() {
     try {
-      const response = await this.apiRequest('/ai/status');
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/ai/status');
       return {
         success: true,
         ...response
@@ -335,7 +345,8 @@ class TagService {
   // 批量操作：同时添加多个标签
   async addMultipleTags(userId, targetId, tags) {
     try {
-      const response = await this.apiRequest('/tags/batch', {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest('/api/tags/batch', {
         method: 'POST',
         body: {
           userId: parseInt(userId),
@@ -353,7 +364,8 @@ class TagService {
   // 批量删除标签
   async removeMultipleTags(userId, targetId, tags) {
     try {
-      const response = await this.apiRequest(`/tags/batch/${userId}/${targetId}`, {
+      // ✅ 修改：添加 /api 前缀
+      const response = await this.apiRequest(`/api/tags/batch/${userId}/${targetId}`, {
         method: 'DELETE',
         body: {
           tags: tags.map(tag => String(tag))
@@ -371,7 +383,6 @@ class TagService {
     try {
       const serverTags = await this.getUserTags(userId);
       
-      // 比较本地和服务器标签，找出差异
       const localTagIds = new Set(localTags.map(tag => tag.id));
       const serverTagIds = new Set(serverTags.map(tag => tag.id));
       

@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 
 const ErrorNotification = ({ error, onClose, duration = 5000, type = 'error' }) => {
