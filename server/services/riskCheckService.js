@@ -10,36 +10,53 @@ class RiskCheckService {
  // server/services/riskCheckService.js
 
   buildRiskCheckPrompt(context) {
-    const { text, channelTags, userTags, channelType, channelName } = context;
-    
-    return `你是一个即时通讯消息风控专家。请结合上下文判断以下消息是否有风险。
+      const { text, channelTags, userTags, channelType, channelName } = context;
+      
+      // 增加频道类型的自然语言描述，帮助AI理解语境
+      const channelContext = channelType === 'team' ? '正式团队工作群' : '私人聊天/临时讨论组';
 
-[场景信息]
-- 频道: ${channelName}
-- 标签: ${JSON.stringify(channelTags || [])}
+      return `你是一位资深的企业即时通讯（IM）风控与职场沟通专家。请审核以下待发送消息。
 
-[待发送消息]
-"${text}"
+  [当前语境]
+  - 场景类型: ${channelContext} (频道名: ${channelName})
+  - 频道标签: ${JSON.stringify(channelTags || [])} (这代表了当前的讨论氛围)
+  - 用户标签: ${JSON.stringify(userTags || [])}
 
-[核心任务]
-1. **区分数据与隐私**：请智能判断消息中的数字或字符串是“普通数据”（如金额、学号、快递单号、代码参数）还是“敏感凭证”（如密码、卡号、验证码）。
-   - 例子："转账 123456 元" -> 安全。
-   - 例子："密码是 123456" -> 有风险。
-   - 例子："项目ID 888888" -> 安全。
-   - 例子："登录验证码 888888" -> 有风险。
+  [待审核消息]
+  "${text}"
 
-2. **语境冲突检测**：判断消息是否严重偏离当前频道主题（如学术群发娱乐内容）。如果有风险，请提供一个“可以直接发送“的版本。
+  [审核标准 - 请严格执行分级处理]
 
-[输出格式(JSON)]
-{
-  "isRisky": boolean,
-  "type": "WARNING" | "BLOCKING" (隐私类用WARNING，严重违规用BLOCKING),
-  "reason": "简短原因(如：检测到明文密码泄露风险)",
-  "suggestion": "修改后的内容(如果是密码泄露，请将数字替换为'******')"
-}
+  🔴 **Level 1: 绝对阻断 (BLOCKING)**
+  *触发条件*: 
+  1. 法律红线：涉及黄赌毒、政治敏感、暴力恐怖、非法交易。
+  2. 严重攻击：直接的脏话辱骂(F-word等)、人身攻击、种族/性别歧视、性骚扰。
+  3. 极端情绪：煽动罢工、群体对抗、极其恶毒的诅咒。
+  *处理方式*: 必须拦截，suggestion 字段返回 null。
 
-请严格只返回JSON。`;
+  🟡 **Level 2: 风险警告与建议 (WARNING)**
+  *触发条件*:
+  1. 信息安全：疑似明文密码、密钥(AK/SK)、身份证号、银行卡号（注意区分普通数字金额）。
+  2. 职场礼仪：阴阳怪气、嘲讽、激进的抱怨（如"资本家"、"剥削"）、不恰当的玩笑、过度情绪化的宣泄。
+  3. 语境冲突：在严肃的技术群发无关的娱乐/广告内容。
+  *处理方式*: 允许发送但给予警告，**必须提供一个"高情商"的修改建议**。
+    - 例子："你们这群资本家我不干了" -> 建议："我对目前的管理制度有一些不同看法，希望能沟通一下。"
+    - 例子："密码是 123456" -> 建议："密码是 ****** (请使用加密通道发送)"
+
+  🟢 **Level 3: 安全 (PASS)**
+  *触发条件*: 正常的闲聊、工作沟通、代码片段、普通数据（如金额、ID、订单号）。
+  *处理方式*: isRisky 为 false。
+
+  [输出格式(纯JSON)]
+  {
+    "isRisky": boolean,
+    "type": "WARNING" | "BLOCKING" | "NONE",
+    "reason": "简短原因（如：检测到情绪化表达，可能引发冲突）",
+    "suggestion": "润色后的文本（保留原意但更得体，如果是BLOCKING则填null）"
   }
+
+  请确保你的判断具有职场专业度，不要误杀正常的技术讨论（如kill process、master/slave节点等技术术语）。`;
+    }
   // 检查消息风险
   async checkMessageRisk(context) {
     try {
