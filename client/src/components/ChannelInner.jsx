@@ -10,7 +10,6 @@ import {
   MessageInput as StreamMessageInput, // 别名导入，避免冲突
 } from 'stream-chat-react';
 // 如果有环境变量就用环境变量，否则用本地 5000
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 import { useTags } from '../context/TagContext';
 import { useAuth } from '../context/AuthContext';
 import SmartTagManager from './SmartTagManager';
@@ -23,6 +22,7 @@ import RiskAlertModal from './RiskAlertModal';
 import './RiskAlertModal.css'; // 建议引入对应的CSS
 
 export const GiphyContext = React.createContext({});
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const ChannelInner = ({ setIsEditing }) => {
   const [giphyState, setGiphyState] = useState(false);
